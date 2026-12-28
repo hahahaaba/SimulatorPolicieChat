@@ -1,0 +1,19 @@
+name: Build Police Simulator APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Unpack game
+        run: unzip -o PoliceSimulatorAndroid_FinalProject.zip -d game
+
+      - name: Build
+        run: |
+          echo "Project extracted successfully"
+          find game -name project.godot
